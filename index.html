@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tatvora | तत्वोरा</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:17px/1.6 Mukta,sans-serif;color:#fdf0d5;background:radial-gradient(circle at 50% 0,#8c1c2b,#3d0814 70%) fixed;overflow-x:hidden}
+.toran{height:34px;background:conic-gradient(from 150deg at 50% 100%,#f4a300 60deg,#0000 0) 0 0/36px 100%,#2f6b3a;clip-path:polygon(0 0,100% 0,100% 40%,0 40%);height:60px}
+.toran+i{display:block;height:24px;margin-top:-36px;background:radial-gradient(circle,#ffb000 7px,#e0620d 10px,#0000 11px) 0 0/28px 24px}
+header{position:relative;text-align:center;padding:60px 16px 20px}h1{font:400 clamp(3rem,10vw,5.5rem)/1.1 'Yatra One',serif;color:#ffc43d;margin:0;text-shadow:0 0 30px #f4a30088}
+#m{position:absolute;left:50%;top:50%;width:420px;margin:-210px;opacity:.2;animation:spin 60s linear infinite;pointer-events:none}@keyframes spin{to{transform:rotate(1turn)}}
+main{position:relative;max-width:760px;margin:auto;padding:16px}textarea{width:100%;min-height:96px;padding:16px;font:inherit;border:3px double #c8860d;border-radius:16px;background:#fff8e7;color:#3d0814}
+button{font:600 1rem Mukta,sans-serif;cursor:pointer;border-radius:30px;border:1px solid #ffc43d;background:none;color:#fdf0d5;padding:6px 14px;margin:4px}
+#go{display:block;margin:12px auto;padding:10px 40px;background:linear-gradient(#ffc43d,#e0780d);color:#3d0814;font-size:1.2rem}:focus-visible{outline:3px solid #fff}
+article{background:#fff8e7;color:#3d0814;border:6px double #c8860d;border-radius:120px 120px 14px 14px;padding:42px 24px 18px;margin:20px 0;text-align:center;animation:up .7s both}@keyframes up{from{opacity:0;transform:translateY(40px) scale(.95)}}
+h2{font-family:'Yatra One',serif;margin:0;color:#8c1c2b}.bar{height:8px;background:#ead9b0;border-radius:8px;overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,#e0780d,#8c1c2b);animation:grow 1.2s both}@keyframes grow{from{width:0}}
+a{color:#8c1c2b;font-weight:600}#status{text-align:center;min-height:2em}.diya{font-size:3rem;display:block;animation:f .6s infinite alternate}@keyframes f{to{filter:drop-shadow(0 0 18px #ffb000);transform:scale(1.08)}}
+.petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0;background:#ffa51f;opacity:.7;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(60px,105vh) rotate(2turn)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
+.row{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}#hist button{display:block;width:100%;text-align:left;border-radius:12px;margin:6px 0}summary{cursor:pointer;text-align:center;color:#ffc43d;font-weight:600}
+@media print{*{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.petal,.noprint{display:none!important}article{break-inside:avoid}}
+</style>
+<div class="toran"></div><i></i>
+<header><svg id="m" viewBox="-100 -100 200 200" fill="none" stroke="#ffc43d"></svg><h1>तत्वोरा<br>Tatvora</h1><p>अपनी ज़रूरत अपनी भाषा में बताइए, सही सरकारी योजना पाइए।<br>Describe your need in your own language. Find the government scheme that fits.</p></header>
+<main><textarea id="q" aria-label="Your need" placeholder="जैसे: बारिश से मेरी फसल खराब हो गई"></textarea><div class="row"><button id="mic" type="button">🎤 बोलकर लिखें · Speak</button><span id="lang" aria-live="polite"></span></div><div id="ex"></div><button id="go">योजना खोजें · Find schemes</button><div id="status" aria-live="polite"></div><div id="out"></div><div class="row"><button id="dl" hidden>⬇ रिपोर्ट डाउनलोड · Download report</button></div><details><summary>पिछली खोजें · Search history</summary><div id="hist"></div><div class="row"><button id="clear">इतिहास मिटाएँ · Clear history</button></div></details>
+<p><small>Scheme details are short summaries. Check eligibility on the official site before applying.</small></p></main>
+<script>
+const $=id=>document.getElementById(id);
+for(let r=0;r<360;r+=15)$('m').innerHTML+=`<g transform="rotate(${r})"><path d="M0 -38Q20 -68 0 -96Q-20 -68 0 -38"/><circle cy="-30" r="6"/></g>`;
+for(let i=0;i<18;i++){const p=document.createElement('i');p.className='petal';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*9}s`;document.body.append(p)}
+['எனக்கு சொந்தமாக வீடு கட்ட உதவி வேண்டும்','আমার মেয়ের ভবিষ্যতের জন্য টাকা জমাতে চাই','माझ्या आईच्या ऑपरेशनसाठी पैसे नाहीत','నా పంట వర్షానికి పాడైపోయింది','I want to open a small shop'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('q').value=t;find()};$('ex').append(b)});
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SCRIPTS=[['Devanagari (हिन्दी, मराठी, नेपाली…)',/[\u0900-\u0963\u0966-\u097F]/g],['বাংলা / অসমীয়া (Bengali, Assamese)',/[\u0980-\u09FF]/g],['ਪੰਜਾਬੀ (Punjabi)',/[\u0A00-\u0A7F]/g],['ગુજરાતી (Gujarati)',/[\u0A80-\u0AFF]/g],['ଓଡ଼ିଆ (Odia)',/[\u0B00-\u0B7F]/g],['தமிழ் (Tamil)',/[\u0B80-\u0BFF]/g],['తెలుగు (Telugu)',/[\u0C00-\u0C7F]/g],['ಕನ್ನಡ (Kannada)',/[\u0C80-\u0CFF]/g],['മലയാളം (Malayalam)',/[\u0D00-\u0D7F]/g],['Arabic script (Urdu, Sindhi, Kashmiri)',/[\u0600-\u06FF]/g],['Santali (Ol Chiki)',/[\u1C50-\u1C7F]/g],['Manipuri (Meitei)',/[\uABC0-\uABFF]/g],['English / Roman letters',/[a-z]/gi]];
+function lang(){let best='',n=0;for(const[name,re]of SCRIPTS){const c=($('q').value.match(re)||[]).length;if(c>n){n=c;best=name}}$('lang').textContent=best&&'पहचानी गई · Detected: '+best}
+const note=d=>d.confident?'सबसे मिलती योजनाएँ · Best matches':'पक्का मिलान नहीं मिला। थोड़ा और बताइए। · No confident match. Add more detail. These are only the closest.';
+const cards=d=>d.results.map((s,i)=>`<article style="animation-delay:${i*.2}s"><h2>${esc(s.hi)}</h2><b>${esc(s.name)}</b><p>${esc(s.hi_desc)}<br>${esc(s.en_desc)}</p><div class="bar"><b style="width:${Math.max(0,s.score*100)}%"></b></div><small>Similarity ${s.score}. Closest text: “${esc(s.match)}”</small><br><a href="${esc(s.url)}" target="_blank" rel="noopener">आधिकारिक साइट · Official site</a></article>`).join('');
+let last;
+function show(x){last=x;$('q').value=x.q;lang();$('status').textContent=note(x.d);$('out').innerHTML=cards(x.d);$('dl').hidden=false}
+const load=()=>{try{return JSON.parse(localStorage.getItem('tatvora'))||[]}catch(e){return[]}};
+function draw(list){$('hist').textContent=list.length?'':'अभी कोई खोज नहीं · No searches yet';for(const x of list){const b=document.createElement('button');b.textContent=`${x.q} (${x.t})`;b.onclick=()=>show(x);$('hist').append(b)}}
+function keep(list){try{localStorage.setItem('tatvora',JSON.stringify(list))}catch(e){}draw(list)}
+async function find(){const q=$('q').value.trim();if(!q){$('status').textContent='पहले अपनी ज़रूरत लिखें · Type your need first';return}
+if($('go').disabled)return;lang();$('go').disabled=true;$('dl').hidden=true;$('out').innerHTML='';$('status').innerHTML='<span class="diya">🪔</span>खोज रहे हैं · Searching';
+try{const r=await fetch('/api/search',{method:'POST',body:JSON.stringify({q})}),d=await r.json();if(!r.ok)throw Error(d.error);
+const x={q,d,t:new Date().toLocaleString('en-IN')};show(x);keep([x,...load().filter(y=>y.q!==q)].slice(0,20))}
+catch(e){$('status').textContent='Search failed: '+e.message+'. Check the terminal and your API key.'}$('go').disabled=false}
+$('dl').onclick=()=>{const html=`<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tatvora report</title>${document.querySelector('link').outerHTML}<style>${document.querySelector('style').textContent}</style><div class="toran"></div><i></i>${document.querySelector('header').outerHTML}<main><p id="status"><b>आपकी ज़रूरत · Your need:</b> ${esc(last.q)}<br><small>${esc(last.t)}</small><br>${note(last.d)}</p>${cards(last.d)}<div class="row noprint"><button onclick="print()">PDF सहेजें · Save as PDF</button></div><p><small>Scheme details are short summaries. Check eligibility on the official site before applying.</small></p></main>${[...document.querySelectorAll('.petal')].map(p=>p.outerHTML).join('')}</html>`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download=`tatvora-report-${Date.now()}.html`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('mic').onclick=()=>{$('q').focus();$('status').textContent='अब बोलिए · Mac: press the 🎤 key (F5) or Edit → Start Dictation. Phone: tap the mic on your keyboard.'};
+$('clear').onclick=()=>keep([]);$('q').oninput=lang;draw(load());
+$('go').onclick=find;$('q').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();find()}};
+</script></html>
